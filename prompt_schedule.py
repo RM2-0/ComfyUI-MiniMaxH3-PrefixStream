@@ -78,7 +78,9 @@ class MiniMaxPromptScheduleNode:
             part1, part2, plan = core.segment_prompt(prompt, model=model, host=host)
             _CACHE[key] = (part1, part2, plan)
         part1, part2, _plan = _CACHE[key]
-        return (part1 if int(segment) == 1 else part2,)
+        # Match the stock PrefixStream callers, which strip prompt text before
+        # conditioning.  A trailing space changes H3 conditioning/clip records.
+        return ((part1 if int(segment) == 1 else part2).strip(),)
 
 
 NODE_CLASS_MAPPINGS = {"MiniMaxPromptSchedule": MiniMaxPromptScheduleNode}
