@@ -54,6 +54,16 @@ try:
 except Exception:
     logging.getLogger("minimax_prefix_stream").exception("Clip Bin route registration failed")
 
+from .prompt_schedule import (
+    MiniMaxPromptScheduleNode,
+    NODE_CLASS_MAPPINGS as _SCHEDULE_CLASS_MAPPINGS,
+    NODE_DISPLAY_NAME_MAPPINGS as _SCHEDULE_DISPLAY_MAPPINGS,
+)
+NODE_CLASS_MAPPINGS = dict(NODE_CLASS_MAPPINGS)
+NODE_CLASS_MAPPINGS.update(_SCHEDULE_CLASS_MAPPINGS)
+NODE_DISPLAY_NAME_MAPPINGS = dict(NODE_DISPLAY_NAME_MAPPINGS)
+NODE_DISPLAY_NAME_MAPPINGS.update(_SCHEDULE_DISPLAY_MAPPINGS)
+
 WEB_DIRECTORY = "./web"
 
 __all__ = [
@@ -75,5 +85,6 @@ __all__ = [
     "MiniMaxVideoPatchReassemblerNode",
     "NODE_CLASS_MAPPINGS",
     "NODE_DISPLAY_NAME_MAPPINGS",
+    "MiniMaxPromptScheduleNode",
     "WEB_DIRECTORY",
 ]
